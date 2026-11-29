@@ -1,0 +1,24 @@
+{
+ "args": {
+  "data": "data",
+  "out": "results",
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "gan_epochs": 60,
+  "lr": 0.0005,
+  "critic_iters": 2,
+  "noise": 9,
+  "mlp_epochs": 15,
+  "rounds": 3,
+  "adapt_targets": [
+   "MLP (STD)",
+   "RandomForest",
+   "LogReg"
+  ]
+ },
+ "device": "cpu",
+ "runtime_s": 4079.0778665542603
+}
