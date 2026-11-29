@@ -1,0 +1,47 @@
+\begin{figure}[t]\centering
+\begin{tikzpicture}
+\begin{axis}[ybar, bar width=4pt, width=\columnwidth, height=5.2cm, ymin=0, ymax=105, ylabel={DR (\%)},
+ symbolic x coords={LR,DT,RF,NB,SVM,kNN,MLP,MLP-PGD,MLP-ACAT}, xtick=data, x tick label style={rotate=35, anchor=east, font=\scriptsize},
+ tick label style={font=\scriptsize}, label style={font=\footnotesize}, ymajorgrids, grid style={gray!25},
+ legend style={font=\tiny, at={(0.5,1.02)}, anchor=south, legend columns=4, draw=none}, enlarge x limits=0.07]
+\addplot[fill=gray!70, draw=none] coordinates {(LR,60.8) (DT,66.9) (RF,61.9) (NB,23.9) (SVM,61.5) (kNN,66.2) (MLP,69.2) (MLP-PGD,66.9) (MLP-ACAT,71.6)};
+\addlegendentry{Original}
+\addplot[fill=gray!25, draw=none] coordinates {(LR,96.6) (DT,68.1) (RF,61.0) (NB,11.5) (SVM,95.4) (kNN,69.4) (MLP,96.0) (MLP-PGD,82.5) (MLP-ACAT,99.6)};
+\addlegendentry{Random}
+\addplot[fill=orange!70, draw=none] coordinates {(LR,56.8) (DT,63.0) (RF,56.6) (NB,14.3) (SVM,52.9) (kNN,63.7) (MLP,57.8) (MLP-PGD,63.1) (MLP-ACAT,69.4)};
+\addlegendentry{FP-PGD transfer}
+\addplot[fill=red!75!black, draw=none] coordinates {(LR,41.3) (DT,68.0) (RF,45.4) (NB,12.1) (SVM,38.1) (kNN,62.3) (MLP,48.7) (MLP-PGD,43.8) (MLP-ACAT,59.5)};
+\addlegendentry{IDSGAN}
+\end{axis}\end{tikzpicture}
+\caption{Detection rate of malicious flows under each attack (mean of 3 seeds).}
+\label{fig:dr}
+\end{figure}
+
+\begin{figure*}[t]\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.33\textwidth, height=4.6cm, title={MLP (standard)}, title style={font=\footnotesize}, xlabel={round}, ylabel={\%}, xtick={0,1,2,3}, ymin=0, ymax=100,
+ tick label style={font=\scriptsize}, label style={font=\scriptsize}, grid=major, grid style={gray!25}, legend style={font=\tiny, at={(0.03,0.03)}, anchor=south west, fill opacity=0.85}]
+\addplot[gray, dashed, mark=o] coordinates {(0,48.7) (1,85.4) (2,91.0) (3,88.9)};
+\addlegendentry{static DR}
+\addplot[red!75!black, very thick, mark=*] coordinates {(0,48.7) (1,70.6) (2,86.5) (3,86.5)};
+\addlegendentry{adaptive DR}
+\addplot[black, dotted, mark=square] coordinates {(0,79.3) (1,80.7) (2,80.9) (3,80.9)};
+\addlegendentry{clean acc.}
+\end{axis}\end{tikzpicture}
+\begin{tikzpicture}
+\begin{axis}[width=0.33\textwidth, height=4.6cm, title={Random Forest}, title style={font=\footnotesize}, xlabel={round}, ylabel={\%}, xtick={0,1,2,3}, ymin=0, ymax=100,
+ tick label style={font=\scriptsize}, label style={font=\scriptsize}, grid=major, grid style={gray!25}, legend style={font=\tiny, at={(0.03,0.03)}, anchor=south west, fill opacity=0.85}]
+\addplot[gray, dashed, mark=o] coordinates {(0,45.4) (1,93.8) (2,90.6) (3,88.6)};
+\addplot[red!75!black, very thick, mark=*] coordinates {(0,45.4) (1,73.7) (2,89.0) (3,88.5)};
+\addplot[black, dotted, mark=square] coordinates {(0,77.2) (1,78.8) (2,79.2) (3,79.1)};
+\end{axis}\end{tikzpicture}
+\begin{tikzpicture}
+\begin{axis}[width=0.33\textwidth, height=4.6cm, title={Logistic Regression}, title style={font=\footnotesize}, xlabel={round}, ylabel={\%}, xtick={0,1,2,3}, ymin=0, ymax=100,
+ tick label style={font=\scriptsize}, label style={font=\scriptsize}, grid=major, grid style={gray!25}, legend style={font=\tiny, at={(0.03,0.03)}, anchor=south west, fill opacity=0.85}]
+\addplot[gray, dashed, mark=o] coordinates {(0,41.3) (1,80.8) (2,81.0) (3,83.5)};
+\addplot[red!75!black, very thick, mark=*] coordinates {(0,41.3) (1,63.6) (2,74.8) (3,70.1)};
+\addplot[black, dotted, mark=square] coordinates {(0,74.4) (1,77.0) (2,78.5) (3,79.4)};
+\end{axis}\end{tikzpicture}
+\caption{Adaptive Robustness Evaluation: detection of generated traffic by the hardened IDS when the attacker does not adapt (static) versus when it retrains its GAN (adaptive), and clean accuracy, over retraining rounds (mean of 3 seeds).}
+\label{fig:are}
+\end{figure*}

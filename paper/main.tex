@@ -1,0 +1,44 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{algorithmic}
+\usepackage{algorithm}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{url}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+\usepackage[hidelinks]{hyperref}
+
+\input{numbers26}
+\begin{document}
+
+\title{How Robust Are Intrusion Detection Systems Against GAN-Generated Attacks? A Nine-Model Evaluation and an Adaptive Robustness Protocol}
+
+\author{\IEEEauthorblockN{Harleen Kaur Plaha}
+\IEEEauthorblockA{\textit{PhD IT} \\
+\textit{K. J. Somaiya School of Engineering, Somaiya Vidyavihar University}\\
+Mumbai, India \\
+harleenkaur.p@somaiya.edu}}
+
+\maketitle
+
+\begin{abstract}
+Generative adversarial networks (GANs) let a black-box attacker learn, from the verdicts of a deployed intrusion detection system (IDS) alone, how to disguise malicious traffic as benign. We evaluate nine IDS models---six classical learners and three multilayer perceptrons, two of them adversarially trained---against a functionality-preserving IDSGAN attack on NSL-KDD, compared with random perturbations of the same features and a transferred gradient attack, over three seeds. IDSGAN raised the evasion of originally detected attacks by \eirganmean\% on average and by up to \eirmaxSVM\% for a linear SVM, whereas decision-tree and $k$-NN detectors were barely affected and asymmetric adversarial training produced the most robust neural detector. A $9\times9$ transferability matrix shows that generated traffic is largely model-specific, and attack strength varies strongly between GAN runs. We further propose Adaptive Robustness Evaluation (ARE), which alternates GAN-based retraining of the IDS with a fresh generator trained against the hardened model and reports static and adaptive detection rates side by side. After one round of hardening, the usual static test overstated detection of generated attacks by \aregapmeanB{} percentage points on average; the gap closed over three rounds for the MLP and random forest but not for logistic regression. Code, the executed notebook and all raw results are public.
+\end{abstract}
+
+\begin{IEEEkeywords}
+generative adversarial networks, IDSGAN, intrusion detection, adversarial robustness, robustness evaluation, adversarial retraining, NSL-KDD
+\end{IEEEkeywords}
+
+\input{sections_front}
+\input{sections_results}
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}

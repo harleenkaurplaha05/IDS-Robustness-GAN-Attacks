@@ -1,0 +1,120 @@
+%==========================================================================
+\section{Introduction}
+%==========================================================================
+Machine-learning intrusion detection systems (IDS) are routinely reported with detection rates above 90\% on benchmark data, yet these figures describe a passive world in which attackers do not react to the detector~\cite{alotaibi2023survey,ennaji2025challenges}. Generative adversarial networks (GANs)~\cite{goodfellow2014gan} remove that assumption cheaply: IDSGAN~\cite{lin2022idsgan} showed that a Wasserstein GAN~\cite{arjovsky2017wgan} can learn, from nothing more than the labels a deployed IDS returns, how to rewrite the non-functional features of malicious flows so that they pass as benign. Since then GANs have become both a standard attack tool and a standard defence ingredient in IDS research~\cite{dunmore2023gansurvey,alauthman2026gansurvey,alajlan2024ganreview}.
+
+How robustness against such generated traffic is \emph{measured} has received much less attention than how it is attacked or defended. A common protocol trains a GAN once, records the evasion rate, retrains the IDS with the generated samples and reports that the same samples are now detected~\cite{alahmed2022blackbox,wang2025auxatwgan,zhao2024gannids}. This \emph{static} evaluation silently assumes that the attacker stops after one round. An attacker who already owns a generator can simply retrain it against the hardened IDS, and the realistic-attack literature repeatedly warns that robustness measured against a fixed attack can be misleading~\cite{dyrmishi2023empirical,vitorino2023sok,le2026ensemble}.
+
+This paper evaluates the robustness of nine IDS models against GAN-generated traffic on NSL-KDD~\cite{tavallaee2009nslkdd} and asks whether static evaluation overstates the benefit of GAN-based adversarial retraining. Our contributions are:
+\begin{enumerate}
+  \item A reproducible black-box IDSGAN implementation that preserves attack functionality (only the mutable, non-functional features of each attack class change) with a residual generator, evaluated against six classical and three neural IDS models---including two adversarially trained networks---and compared with a random-perturbation baseline and a transferred gradient attack.
+  \item A systematic robustness evaluation with detection rate (DR), evasion increase rate (EIR), per-category DR, perturbation size and a $9\times9$ cross-model transferability matrix, over three random seeds.
+  \item \textbf{Adaptive Robustness Evaluation (ARE)}, a protocol that alternates GAN attack and adversarial retraining for several rounds and reports, at every round, the \emph{static} DR (the previous round's generated traffic against the hardened IDS---what is usually published) next to the \emph{adaptive} DR (a fresh GAN trained against the hardened IDS), together with the \emph{robustness gap} between them.
+\end{enumerate}
+Code, the executed notebook and all raw results are available at \url{https://github.com/harleenkaurplaha05/IDS-Robustness-GAN-Attacks}.
+
+%==========================================================================
+\section{Background and Theoretical Foundations}
+%==========================================================================
+\subsection{Threat model}
+The defender deploys a binary IDS $f:\mathcal{X}\to\{0,1\}$ on flow features $\mathbf{x}\in[0,1]^d$ (1 = malicious). The attacker owns malicious flows, can query $f$ and observe its decisions, but has no access to its parameters or gradients (black-box, label-only access)~\cite{lin2022idsgan,apruzzese2022modeling}. It must preserve the attack: in NSL-KDD the functional feature groups are intrinsic + time-based for DoS, intrinsic + time-based + host-based for Probe, and intrinsic + content for R2L and U2R~\cite{lin2022idsgan,mccarthy2022functionality}. We therefore allow changes only through a per-flow mask $\mathbf{m}(\mathbf{x})\in\{0,1\}^d$ that selects continuous features outside the functional groups (categorical and binary fields are never changed).
+
+\subsection{Generative adversarial networks}
+A GAN~\cite{goodfellow2014gan} trains a generator $G$ and a discriminator $D$ in the minimax game
+\begin{equation}
+\min_G\max_D\;\mathbb{E}_{\mathbf{x}\sim p_{\text{data}}}[\log D(\mathbf{x})]+\mathbb{E}_{\mathbf{z}\sim p_z}[\log(1-D(G(\mathbf{z})))].
+\end{equation}
+The Wasserstein GAN~\cite{arjovsky2017wgan} replaces the Jensen--Shannon objective with the Earth-Mover distance in its Kantorovich--Rubinstein dual form,
+\begin{equation}
+W(p_r,p_g)=\sup_{\|D\|_L\le1}\;\mathbb{E}_{\mathbf{x}\sim p_r}[D(\mathbf{x})]-\mathbb{E}_{\tilde{\mathbf{x}}\sim p_g}[D(\tilde{\mathbf{x}})],
+\end{equation}
+where the 1-Lipschitz constraint on the critic $D$ is enforced by clipping its weights to $[-c,c]$. The critic's score gives the generator a useful gradient even when the two distributions barely overlap, which stabilises training.
+
+\subsection{IDSGAN}
+IDSGAN~\cite{lin2022idsgan} turns the WGAN into a black-box evasion attack. The generator receives a malicious flow and noise and proposes new values for the non-functional features; the critic is trained to \emph{imitate the IDS}: generated and benign flows are labelled by querying $f$, and the critic learns to score flows the IDS calls benign higher than those it calls malicious. The generator is then trained to maximise the critic score of its outputs. We use a residual generator so that training starts from the original flow:
+\begin{equation}
+\tilde{\mathbf{x}}=\mathrm{clip}_{[0,1]}\big(\mathbf{x}+\mathbf{m}(\mathbf{x})\odot G(\mathbf{x},\mathbf{z})\big),\quad G(\cdot)\in[-1,1]^d,
+\end{equation}
+\begin{align}
+\mathcal{L}_D&=\mathbb{E}_{f(\mathbf{x}')=1}[D(\mathbf{x}')]-\mathbb{E}_{f(\mathbf{x}')=0}[D(\mathbf{x}')],\\
+\mathcal{L}_G&=-\mathbb{E}\big[D(\tilde{\mathbf{x}})\big],
+\end{align}
+with $\mathbf{x}'$ drawn from benign and generated flows and the critic weights clipped after every update.
+
+\subsection{Robustness metrics}
+For the set $\mathcal{M}$ of malicious test flows, the detection rate is $\mathrm{DR}=\frac{1}{|\mathcal{M}|}\sum_{\mathbf{x}\in\mathcal{M}}f(\mathbf{x})$. Following IDSGAN, the \emph{evasion increase rate} is
+\begin{equation}
+\mathrm{EIR}=1-\frac{\mathrm{DR}_{\text{adv}}}{\mathrm{DR}_{\text{orig}}},
+\end{equation}
+the fraction of originally detected attacks that the generated traffic hides (negative values mean the attack made flows \emph{easier} to detect). We also report per-category DR, the mean $L_1$ size of the change, clean accuracy and false-alarm rate (FAR), and the transferability matrix $\mathrm{EIR}_{ij}$ of a generator trained against IDS $i$ when replayed against IDS $j$.
+
+%==========================================================================
+\section{Literature Review}
+%==========================================================================
+We reviewed 30 peer-reviewed studies published between 2022 and 2026, all verified by DOI on Crossref and all available as open-access full text (Table~\ref{tab:lit}).
+
+\textbf{GAN and generative attacks.} IDSGAN~\cite{lin2022idsgan} established black-box WGAN evasion of IDS. SGAN-IDS~\cite{aldhaheri2023sgan} adds self-attention to the generator to evade several IDS models, Alshahrani~\emph{et al.}~\cite{alshahrani2022plos} use GAN-synthesised traffic for both poisoning and evasion, and RELEVAGAN~\cite{randhawa2024rlgan} combines a GAN with a deep-reinforcement-learning agent to craft semantics-aware botnet evasions while hardening the detector. AdvTG~\cite{sun2025advtg} generates functional payload-level adversarial traffic with a language model and reinforcement learning, and Noroozi~\emph{et al.}~\cite{noroozi2026redteam} use constrained generative models for red-teaming NIDS. Other black-box attacks rely on query feedback or explanations: Ennaji~\emph{et al.}~\cite{ennaji2026adaptive} propose an adaptive black-box attack that needs no system access, Okada~\emph{et al.}~\cite{okada2025xai} use XAI to pick the features to perturb, and ETA~\cite{zhang2025eta} crafts explainable transfer-based examples. Realistic-attack studies~\cite{apruzzese2022modeling,sheatsley2022adversarial,debicha2023advbot} show that evasion survives domain constraints.
+
+\textbf{GAN-based and robust defences.} GANs are used to augment and balance training data~\cite{zhao2024gannids,arafah2024ietnet}, to detect adversarial DDoS with dual discriminators~\cite{shieh2022ddos}, and for adversarial retraining against black-box attacks~\cite{alahmed2022blackbox,wang2025auxatwgan}. Game-theoretic cost-sensitive adversarial training targets GAN-based evasion of cloud IDS~\cite{ding2026gtcsat}; ensemble defences combine several mechanisms~\cite{awad2025ensemble,le2026ensemble}; and Vitorino~\emph{et al.}~\cite{vitorino2023realism} train with realistic constrained examples.
+
+\textbf{Surveys.} Three recent surveys focus on GANs for IDS~\cite{dunmore2023gansurvey,alauthman2026gansurvey,alajlan2024ganreview}; broader surveys and systematisations cover adversarial attacks on IDS~\cite{alotaibi2023survey,ennaji2025challenges,vitorino2023sok,mccarthy2022functionality}.
+
+\textbf{Robustness evaluation.} Sharma and Chen~\cite{sharma2024systematic} benchmark white- and black-box attacks across nine IDS models; Dyrmishi~\emph{et al.}~\cite{dyrmishi2023empirical} show that hardening with one kind of adversarial example transfers unevenly to another; and Le~\emph{et al.}~\cite{le2026ensemble} explicitly note that robustness studies for tabular IDS are dominated by non-adaptive evaluations.
+
+\textbf{Research gap.} GAN-based hardening is almost always validated against the very samples (or the very generator) used for retraining. We found no study in this set that measures how much of that apparent robustness survives when the attacker re-trains its generator---the question ARE answers.
+
+\begin{table*}[t]
+\centering
+\caption{Summary of the reviewed literature (2022--2026).}
+\label{tab:lit}
+\scriptsize
+\renewcommand{\arraystretch}{1.08}
+\begin{tabular}{@{}p{0.7cm}p{0.65cm}p{2.3cm}p{6.0cm}p{6.15cm}@{}}
+\toprule
+Ref. & Year & Type & Approach & Relevance to this work \\
+\midrule
+\cite{lin2022idsgan} & 2022 & GAN attack & IDSGAN: WGAN rewrites non-functional features, black-box & Attack re-implemented here \\
+\cite{aldhaheri2023sgan} & 2023 & GAN attack & SGAN-IDS: self-attention GAN against IDS & GAN attack variant \\
+\cite{alshahrani2022plos} & 2022 & GAN attack & GAN traffic for poisoning and evasion of ML IDS & One-shot evaluation \\
+\cite{randhawa2024rlgan} & 2024 & GAN + DRL & RL agent attacks GAN discriminator (botnet) & Joint attack/hardening loop \\
+\cite{sun2025advtg} & 2025 & Generative attack & LLM + RL adversarial payload generation & Payload-level traffic \\
+\cite{noroozi2026redteam} & 2026 & Generative red teaming & Constrained generative adversarial NIDS testing & Red-teaming perspective \\
+\cite{ennaji2026adaptive} & 2026 & Black-box attack & Adaptive black-box attack without system access & Adaptive attacker \\
+\cite{okada2025xai} & 2025 & Black-box attack & XAI-guided feature selection for evasion & Query-based baseline \\
+\cite{zhang2025eta} & 2025 & Transfer attack & Explainable transfer-based black-box examples & Transferability \\
+\cite{apruzzese2022modeling} & 2022 & Threat model & Realistic limited-knowledge adversaries & Threat model \\
+\cite{sheatsley2022adversarial} & 2022 & Constrained attack & Evasion under NIDS domain constraints & Constraints \\
+\cite{debicha2023advbot} & 2023 & Realistic attack & Adv-Bot: feasible black-box botnet evasion & Functionality \\
+\cite{zhao2024gannids} & 2024 & GAN defence & GAN augmentation to improve NIDS & GAN as defence \\
+\cite{arafah2024ietnet} & 2024 & GAN defence & Generative models for imbalanced anomaly IDS & GAN as defence \\
+\cite{shieh2022ddos} & 2022 & GAN defence & Dual-discriminator GAN detects adversarial DDoS & Detection defence \\
+\cite{alahmed2022blackbox} & 2022 & GAN retraining & GAN-based AT vs black-box attacks (RF) & Static validation \\
+\cite{wang2025auxatwgan} & 2025 & GAN retraining & Auxiliary-AT WGAN on mixed adversarial samples & Static validation \\
+\cite{ding2026gtcsat} & 2026 & Robust training & Game-theoretic cost-sensitive AT vs GAN evasion & GAN-specific defence \\
+\cite{awad2025ensemble} & 2025 & Ensemble defence & Training- and inference-time defence ensemble & Defence baseline \\
+\cite{le2026ensemble} & 2026 & Ensemble evaluation & Multi-model ensemble, constrained/adaptive attacks & Notes non-adaptive evaluations \\
+\cite{vitorino2023realism} & 2023 & Realistic AT & Constrained A2PM robustness analysis (IoT) & Realistic retraining \\
+\cite{dunmore2023gansurvey} & 2023 & Survey & GANs in cybersecurity intrusion detection & Background \\
+\cite{alauthman2026gansurvey} & 2026 & Survey & GANs for IDS: applications and challenges & Background \\
+\cite{alajlan2024ganreview} & 2024 & Survey & GAN advances for signature/anomaly IDS & Background \\
+\cite{alotaibi2023survey} & 2023 & Survey & AML attacks against IDS and defences & Background \\
+\cite{ennaji2025challenges} & 2025 & Survey & Adversarial challenges in NIDS & Background \\
+\cite{vitorino2023sok} & 2023 & SoK & Properties of realistic adversarial flows & Realism criteria \\
+\cite{mccarthy2022functionality} & 2022 & Survey & Functionality-preserving AML & Functional features \\
+\cite{sharma2024systematic} & 2024 & Benchmark & White/black-box attacks on nine ML NIDS & Evaluation design \\
+\cite{dyrmishi2023empirical} & 2023 & Empirical & Unrealistic vs realistic adversarial hardening & Evaluation pitfalls \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+%==========================================================================
+\section{Proposed Protocol: Adaptive Robustness Evaluation (ARE)}
+%==========================================================================
+ARE treats robustness against generated traffic as a repeated game. Let $f_0$ be the deployed IDS and $G_0$ the IDSGAN generator trained against it. For rounds $r=1,\dots,R$:
+\begin{enumerate}
+  \item \emph{Harden:} generate adversarial versions of all malicious \emph{training} flows with $G_{r-1}$, add them (label 1) to the cumulative training set, and retrain the IDS from scratch to obtain $f_r$.
+  \item \emph{Static check:} measure $\mathrm{DR}^{\text{static}}_r=\mathrm{DR}(f_r,\tilde{\mathcal{M}}_{r-1})$, the detection of the previous generator's \emph{test} traffic by the hardened IDS---the number normally reported.
+  \item \emph{Adaptive attack:} train a fresh IDSGAN $G_r$ against $f_r$ (black-box, labels only) and measure $\mathrm{DR}^{\text{adaptive}}_r=\mathrm{DR}(f_r,\tilde{\mathcal{M}}_r)$.
+  \item Record the \emph{robustness gap} $\Delta_r=\mathrm{DR}^{\text{static}}_r-\mathrm{DR}^{\text{adaptive}}_r$ and the clean accuracy and FAR of $f_r$.
+\end{enumerate}
+A defence is credited only with the robustness that survives adaptation ($\mathrm{DR}^{\text{adaptive}}$); a large $\Delta_r$ means that static evaluation overstates the defence. The test flows are never used for training the IDS or the generators. ARE costs one generator training and one IDS retraining per round, and it applies to any IDS that exposes only its decisions.

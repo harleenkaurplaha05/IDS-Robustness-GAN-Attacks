@@ -1,0 +1,503 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{algorithmic}
+\usepackage{algorithm}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{url}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+\usepackage[hidelinks]{hyperref}
+
+\newcommand{\accLR}{74.4}
+\newcommand{\droLR}{60.8}
+\newcommand{\drgLR}{41.3}
+\newcommand{\eirLR}{32.2}
+\newcommand{\eirrndLR}{-58.8}
+\newcommand{\eirpgdLR}{6.6}
+\newcommand{\drpgdLR}{56.8}
+\newcommand{\loneLR}{3.05}
+\newcommand{\eirmaxLR}{71.8}
+\newcommand{\eirminLR}{11.8}
+\newcommand{\eirsdLR}{34.4}
+\newcommand{\accDT}{79.7}
+\newcommand{\droDT}{66.9}
+\newcommand{\drgDT}{68.0}
+\newcommand{\eirDT}{-1.6}
+\newcommand{\eirrndDT}{-1.8}
+\newcommand{\eirpgdDT}{5.8}
+\newcommand{\drpgdDT}{63.0}
+\newcommand{\loneDT}{2.33}
+\newcommand{\eirmaxDT}{-1.3}
+\newcommand{\eirminDT}{-2.0}
+\newcommand{\eirsdDT}{0.3}
+\newcommand{\accRF}{77.2}
+\newcommand{\droRF}{61.9}
+\newcommand{\drgRF}{45.4}
+\newcommand{\eirRF}{26.5}
+\newcommand{\eirrndRF}{1.4}
+\newcommand{\eirpgdRF}{8.6}
+\newcommand{\drpgdRF}{56.6}
+\newcommand{\loneRF}{2.87}
+\newcommand{\eirmaxRF}{51.0}
+\newcommand{\eirminRF}{5.6}
+\newcommand{\eirsdRF}{22.9}
+\newcommand{\accNB}{56.4}
+\newcommand{\droNB}{23.9}
+\newcommand{\drgNB}{12.1}
+\newcommand{\eirNB}{49.5}
+\newcommand{\eirrndNB}{52.0}
+\newcommand{\eirpgdNB}{40.3}
+\newcommand{\drpgdNB}{14.3}
+\newcommand{\loneNB}{7.44}
+\newcommand{\eirmaxNB}{54.0}
+\newcommand{\eirminNB}{41.2}
+\newcommand{\eirsdNB}{7.2}
+\newcommand{\accSVM}{74.8}
+\newcommand{\droSVM}{61.5}
+\newcommand{\drgSVM}{38.1}
+\newcommand{\eirSVM}{38.1}
+\newcommand{\eirrndSVM}{-55.0}
+\newcommand{\eirpgdSVM}{14.0}
+\newcommand{\drpgdSVM}{52.9}
+\newcommand{\loneSVM}{2.81}
+\newcommand{\eirmaxSVM}{99.9}
+\newcommand{\eirminSVM}{2.9}
+\newcommand{\eirsdSVM}{53.7}
+\newcommand{\accKNN}{77.6}
+\newcommand{\droKNN}{66.2}
+\newcommand{\drgKNN}{62.3}
+\newcommand{\eirKNN}{5.9}
+\newcommand{\eirrndKNN}{-4.9}
+\newcommand{\eirpgdKNN}{3.7}
+\newcommand{\drpgdKNN}{63.7}
+\newcommand{\loneKNN}{2.43}
+\newcommand{\eirmaxKNN}{5.9}
+\newcommand{\eirminKNN}{5.8}
+\newcommand{\eirsdKNN}{0.1}
+\newcommand{\accMLP}{79.3}
+\newcommand{\droMLP}{69.2}
+\newcommand{\drgMLP}{48.7}
+\newcommand{\eirMLP}{29.6}
+\newcommand{\eirrndMLP}{-38.8}
+\newcommand{\eirpgdMLP}{16.5}
+\newcommand{\drpgdMLP}{57.8}
+\newcommand{\loneMLP}{2.37}
+\newcommand{\eirmaxMLP}{31.5}
+\newcommand{\eirminMLP}{27.4}
+\newcommand{\eirsdMLP}{2.0}
+\newcommand{\accMLPPGD}{78.1}
+\newcommand{\droMLPPGD}{66.9}
+\newcommand{\drgMLPPGD}{43.8}
+\newcommand{\eirMLPPGD}{34.5}
+\newcommand{\eirrndMLPPGD}{-23.2}
+\newcommand{\eirpgdMLPPGD}{5.7}
+\newcommand{\drpgdMLPPGD}{63.1}
+\newcommand{\loneMLPPGD}{2.34}
+\newcommand{\eirmaxMLPPGD}{55.2}
+\newcommand{\eirminMLPPGD}{22.1}
+\newcommand{\eirsdMLPPGD}{18.1}
+\newcommand{\accMLPACAT}{80.5}
+\newcommand{\droMLPACAT}{71.6}
+\newcommand{\drgMLPACAT}{59.5}
+\newcommand{\eirMLPACAT}{16.9}
+\newcommand{\eirrndMLPACAT}{-39.2}
+\newcommand{\eirpgdMLPACAT}{3.1}
+\newcommand{\drpgdMLPACAT}{69.4}
+\newcommand{\loneMLPACAT}{2.34}
+\newcommand{\eirmaxMLPACAT}{23.3}
+\newcommand{\eirminMLPACAT}{12.4}
+\newcommand{\eirsdMLPACAT}{5.7}
+\newcommand{\eirrndmean}{-18.7}
+\newcommand{\eirpgdmean}{11.6}
+\newcommand{\eirganmean}{25.7}
+\newcommand{\eirganmaxmean}{43.5}
+\newcommand{\loneganmean}{3.11}
+\newcommand{\lonerndmean}{7.78}
+\newcommand{\lonepgdmean}{1.29}
+\newcommand{\transoff}{11.9}
+\newcommand{\transdiag}{25.7}
+\newcommand{\catdropDoS}{22.1}
+\newcommand{\catdropProbe}{5.5}
+\newcommand{\catdropRtwoL}{2.3}
+\newcommand{\catdropUtwoR}{8.4}
+\newcommand{\arerounds}{3}
+\newcommand{\nseeds}{3}
+\newcommand{\areMLPstA}{48.7}
+\newcommand{\areMLPadA}{48.7}
+\newcommand{\areMLPgapA}{+0.0}
+\newcommand{\areMLPaccA}{79.3}
+\newcommand{\areMLPfarA}{7.4}
+\newcommand{\areMLPstB}{85.4}
+\newcommand{\areMLPadB}{70.6}
+\newcommand{\areMLPgapB}{+14.8}
+\newcommand{\areMLPaccB}{80.7}
+\newcommand{\areMLPfarB}{7.1}
+\newcommand{\areMLPstC}{91.0}
+\newcommand{\areMLPadC}{86.5}
+\newcommand{\areMLPgapC}{+4.5}
+\newcommand{\areMLPaccC}{80.9}
+\newcommand{\areMLPfarC}{7.8}
+\newcommand{\areMLPstD}{88.9}
+\newcommand{\areMLPadD}{86.5}
+\newcommand{\areMLPgapD}{+2.4}
+\newcommand{\areMLPaccD}{80.9}
+\newcommand{\areMLPfarD}{7.7}
+\newcommand{\areMLPgapmaxB}{+19.2}
+\newcommand{\areRFstA}{45.4}
+\newcommand{\areRFadA}{45.4}
+\newcommand{\areRFgapA}{+0.0}
+\newcommand{\areRFaccA}{77.2}
+\newcommand{\areRFfarA}{2.6}
+\newcommand{\areRFstB}{93.8}
+\newcommand{\areRFadB}{73.7}
+\newcommand{\areRFgapB}{+20.1}
+\newcommand{\areRFaccB}{78.8}
+\newcommand{\areRFfarB}{2.6}
+\newcommand{\areRFstC}{90.6}
+\newcommand{\areRFadC}{89.0}
+\newcommand{\areRFgapC}{+1.6}
+\newcommand{\areRFaccC}{79.2}
+\newcommand{\areRFfarC}{2.6}
+\newcommand{\areRFstD}{88.6}
+\newcommand{\areRFadD}{88.5}
+\newcommand{\areRFgapD}{+0.1}
+\newcommand{\areRFaccD}{79.1}
+\newcommand{\areRFfarD}{2.6}
+\newcommand{\areRFgapmaxB}{+32.8}
+\newcommand{\areLRstA}{41.3}
+\newcommand{\areLRadA}{41.3}
+\newcommand{\areLRgapA}{+0.0}
+\newcommand{\areLRaccA}{74.4}
+\newcommand{\areLRfarA}{7.8}
+\newcommand{\areLRstB}{80.8}
+\newcommand{\areLRadB}{63.6}
+\newcommand{\areLRgapB}{+17.1}
+\newcommand{\areLRaccB}{77.0}
+\newcommand{\areLRfarB}{7.9}
+\newcommand{\areLRstC}{81.0}
+\newcommand{\areLRadC}{74.8}
+\newcommand{\areLRgapC}{+6.2}
+\newcommand{\areLRaccC}{78.5}
+\newcommand{\areLRfarC}{8.2}
+\newcommand{\areLRstD}{83.5}
+\newcommand{\areLRadD}{70.1}
+\newcommand{\areLRgapD}{+13.5}
+\newcommand{\areLRaccD}{79.4}
+\newcommand{\areLRfarD}{8.4}
+\newcommand{\areLRgapmaxB}{+29.9}
+\newcommand{\aregapmeanB}{17.4}
+\newcommand{\aregapmeanLast}{+5.3}
+
+\begin{document}
+
+\title{How Robust Are Intrusion Detection Systems Against GAN-Generated Attacks? A Nine-Model Evaluation and an Adaptive Robustness Protocol}
+
+\author{\IEEEauthorblockN{Harleen Kaur Plaha}
+\IEEEauthorblockA{\textit{PhD IT} \\
+\textit{K. J. Somaiya School of Engineering, Somaiya Vidyavihar University}\\
+Mumbai, India \\
+harleenkaur.p@somaiya.edu}}
+
+\maketitle
+
+\begin{abstract}
+Generative adversarial networks (GANs) let a black-box attacker learn, from the verdicts of a deployed intrusion detection system (IDS) alone, how to disguise malicious traffic as benign. We evaluate nine IDS models---six classical learners and three multilayer perceptrons, two of them adversarially trained---against a functionality-preserving IDSGAN attack on NSL-KDD, compared with random perturbations of the same features and a transferred gradient attack, over three seeds. IDSGAN raised the evasion of originally detected attacks by \eirganmean\% on average and by up to \eirmaxSVM\% for a linear SVM, whereas decision-tree and $k$-NN detectors were barely affected and asymmetric adversarial training produced the most robust neural detector. A $9\times9$ transferability matrix shows that generated traffic is largely model-specific, and attack strength varies strongly between GAN runs. We further propose Adaptive Robustness Evaluation (ARE), which alternates GAN-based retraining of the IDS with a fresh generator trained against the hardened model and reports static and adaptive detection rates side by side. After one round of hardening, the usual static test overstated detection of generated attacks by \aregapmeanB{} percentage points on average; the gap closed over three rounds for the MLP and random forest but not for logistic regression. Code, the executed notebook and all raw results are public.
+\end{abstract}
+
+\begin{IEEEkeywords}
+generative adversarial networks, IDSGAN, intrusion detection, adversarial robustness, robustness evaluation, adversarial retraining, NSL-KDD
+\end{IEEEkeywords}
+
+%==========================================================================
+\section{Introduction}
+%==========================================================================
+Machine-learning intrusion detection systems (IDS) are routinely reported with detection rates above 90\% on benchmark data, yet these figures describe a passive world in which attackers do not react to the detector~\cite{alotaibi2023survey,ennaji2025challenges}. Generative adversarial networks (GANs)~\cite{goodfellow2014gan} remove that assumption cheaply: IDSGAN~\cite{lin2022idsgan} showed that a Wasserstein GAN~\cite{arjovsky2017wgan} can learn, from nothing more than the labels a deployed IDS returns, how to rewrite the non-functional features of malicious flows so that they pass as benign. Since then GANs have become both a standard attack tool and a standard defence ingredient in IDS research~\cite{dunmore2023gansurvey,alauthman2026gansurvey,alajlan2024ganreview}.
+
+How robustness against such generated traffic is \emph{measured} has received much less attention than how it is attacked or defended. A common protocol trains a GAN once, records the evasion rate, retrains the IDS with the generated samples and reports that the same samples are now detected~\cite{alahmed2022blackbox,wang2025auxatwgan,zhao2024gannids}. This \emph{static} evaluation silently assumes that the attacker stops after one round. An attacker who already owns a generator can simply retrain it against the hardened IDS, and the realistic-attack literature repeatedly warns that robustness measured against a fixed attack can be misleading~\cite{dyrmishi2023empirical,vitorino2023sok,le2026ensemble}.
+
+This paper evaluates the robustness of nine IDS models against GAN-generated traffic on NSL-KDD~\cite{tavallaee2009nslkdd} and asks whether static evaluation overstates the benefit of GAN-based adversarial retraining. Our contributions are:
+\begin{enumerate}
+  \item A reproducible black-box IDSGAN implementation that preserves attack functionality (only the mutable, non-functional features of each attack class change) with a residual generator, evaluated against six classical and three neural IDS models---including two adversarially trained networks---and compared with a random-perturbation baseline and a transferred gradient attack.
+  \item A systematic robustness evaluation with detection rate (DR), evasion increase rate (EIR), per-category DR, perturbation size and a $9\times9$ cross-model transferability matrix, over three random seeds.
+  \item \textbf{Adaptive Robustness Evaluation (ARE)}, a protocol that alternates GAN attack and adversarial retraining for several rounds and reports, at every round, the \emph{static} DR (the previous round's generated traffic against the hardened IDS---what is usually published) next to the \emph{adaptive} DR (a fresh GAN trained against the hardened IDS), together with the \emph{robustness gap} between them.
+\end{enumerate}
+Code, the executed notebook and all raw results are available at \url{https://github.com/harleenkaurplaha05/IDS-Robustness-GAN-Attacks}.
+
+%==========================================================================
+\section{Background and Theoretical Foundations}
+%==========================================================================
+\subsection{Threat model}
+The defender deploys a binary IDS $f:\mathcal{X}\to\{0,1\}$ on flow features $\mathbf{x}\in[0,1]^d$ (1 = malicious). The attacker owns malicious flows, can query $f$ and observe its decisions, but has no access to its parameters or gradients (black-box, label-only access)~\cite{lin2022idsgan,apruzzese2022modeling}. It must preserve the attack: in NSL-KDD the functional feature groups are intrinsic + time-based for DoS, intrinsic + time-based + host-based for Probe, and intrinsic + content for R2L and U2R~\cite{lin2022idsgan,mccarthy2022functionality}. We therefore allow changes only through a per-flow mask $\mathbf{m}(\mathbf{x})\in\{0,1\}^d$ that selects continuous features outside the functional groups (categorical and binary fields are never changed).
+
+\subsection{Generative adversarial networks}
+A GAN~\cite{goodfellow2014gan} trains a generator $G$ and a discriminator $D$ in the minimax game
+\begin{equation}
+\min_G\max_D\;\mathbb{E}_{\mathbf{x}\sim p_{\text{data}}}[\log D(\mathbf{x})]+\mathbb{E}_{\mathbf{z}\sim p_z}[\log(1-D(G(\mathbf{z})))].
+\end{equation}
+The Wasserstein GAN~\cite{arjovsky2017wgan} replaces the Jensen--Shannon objective with the Earth-Mover distance in its Kantorovich--Rubinstein dual form,
+\begin{equation}
+W(p_r,p_g)=\sup_{\|D\|_L\le1}\;\mathbb{E}_{\mathbf{x}\sim p_r}[D(\mathbf{x})]-\mathbb{E}_{\tilde{\mathbf{x}}\sim p_g}[D(\tilde{\mathbf{x}})],
+\end{equation}
+where the 1-Lipschitz constraint on the critic $D$ is enforced by clipping its weights to $[-c,c]$. The critic's score gives the generator a useful gradient even when the two distributions barely overlap, which stabilises training.
+
+\subsection{IDSGAN}
+IDSGAN~\cite{lin2022idsgan} turns the WGAN into a black-box evasion attack. The generator receives a malicious flow and noise and proposes new values for the non-functional features; the critic is trained to \emph{imitate the IDS}: generated and benign flows are labelled by querying $f$, and the critic learns to score flows the IDS calls benign higher than those it calls malicious. The generator is then trained to maximise the critic score of its outputs. We use a residual generator so that training starts from the original flow:
+\begin{equation}
+\tilde{\mathbf{x}}=\mathrm{clip}_{[0,1]}\big(\mathbf{x}+\mathbf{m}(\mathbf{x})\odot G(\mathbf{x},\mathbf{z})\big),\quad G(\cdot)\in[-1,1]^d,
+\end{equation}
+\begin{align}
+\mathcal{L}_D&=\mathbb{E}_{f(\mathbf{x}')=1}[D(\mathbf{x}')]-\mathbb{E}_{f(\mathbf{x}')=0}[D(\mathbf{x}')],\\
+\mathcal{L}_G&=-\mathbb{E}\big[D(\tilde{\mathbf{x}})\big],
+\end{align}
+with $\mathbf{x}'$ drawn from benign and generated flows and the critic weights clipped after every update.
+
+\subsection{Robustness metrics}
+For the set $\mathcal{M}$ of malicious test flows, the detection rate is $\mathrm{DR}=\frac{1}{|\mathcal{M}|}\sum_{\mathbf{x}\in\mathcal{M}}f(\mathbf{x})$. Following IDSGAN, the \emph{evasion increase rate} is
+\begin{equation}
+\mathrm{EIR}=1-\frac{\mathrm{DR}_{\text{adv}}}{\mathrm{DR}_{\text{orig}}},
+\end{equation}
+the fraction of originally detected attacks that the generated traffic hides (negative values mean the attack made flows \emph{easier} to detect). We also report per-category DR, the mean $L_1$ size of the change, clean accuracy and false-alarm rate (FAR), and the transferability matrix $\mathrm{EIR}_{ij}$ of a generator trained against IDS $i$ when replayed against IDS $j$.
+
+%==========================================================================
+\section{Literature Review}
+%==========================================================================
+We reviewed 30 peer-reviewed studies published between 2022 and 2026, all verified by DOI on Crossref and all available as open-access full text (Table~\ref{tab:lit}).
+
+\textbf{GAN and generative attacks.} IDSGAN~\cite{lin2022idsgan} established black-box WGAN evasion of IDS. SGAN-IDS~\cite{aldhaheri2023sgan} adds self-attention to the generator to evade several IDS models, Alshahrani~\emph{et al.}~\cite{alshahrani2022plos} use GAN-synthesised traffic for both poisoning and evasion, and RELEVAGAN~\cite{randhawa2024rlgan} combines a GAN with a deep-reinforcement-learning agent to craft semantics-aware botnet evasions while hardening the detector. AdvTG~\cite{sun2025advtg} generates functional payload-level adversarial traffic with a language model and reinforcement learning, and Noroozi~\emph{et al.}~\cite{noroozi2026redteam} use constrained generative models for red-teaming NIDS. Other black-box attacks rely on query feedback or explanations: Ennaji~\emph{et al.}~\cite{ennaji2026adaptive} propose an adaptive black-box attack that needs no system access, Okada~\emph{et al.}~\cite{okada2025xai} use XAI to pick the features to perturb, and ETA~\cite{zhang2025eta} crafts explainable transfer-based examples. Realistic-attack studies~\cite{apruzzese2022modeling,sheatsley2022adversarial,debicha2023advbot} show that evasion survives domain constraints.
+
+\textbf{GAN-based and robust defences.} GANs are used to augment and balance training data~\cite{zhao2024gannids,arafah2024ietnet}, to detect adversarial DDoS with dual discriminators~\cite{shieh2022ddos}, and for adversarial retraining against black-box attacks~\cite{alahmed2022blackbox,wang2025auxatwgan}. Game-theoretic cost-sensitive adversarial training targets GAN-based evasion of cloud IDS~\cite{ding2026gtcsat}; ensemble defences combine several mechanisms~\cite{awad2025ensemble,le2026ensemble}; and Vitorino~\emph{et al.}~\cite{vitorino2023realism} train with realistic constrained examples.
+
+\textbf{Surveys.} Three recent surveys focus on GANs for IDS~\cite{dunmore2023gansurvey,alauthman2026gansurvey,alajlan2024ganreview}; broader surveys and systematisations cover adversarial attacks on IDS~\cite{alotaibi2023survey,ennaji2025challenges,vitorino2023sok,mccarthy2022functionality}.
+
+\textbf{Robustness evaluation.} Sharma and Chen~\cite{sharma2024systematic} benchmark white- and black-box attacks across nine IDS models; Dyrmishi~\emph{et al.}~\cite{dyrmishi2023empirical} show that hardening with one kind of adversarial example transfers unevenly to another; and Le~\emph{et al.}~\cite{le2026ensemble} explicitly note that robustness studies for tabular IDS are dominated by non-adaptive evaluations.
+
+\textbf{Research gap.} GAN-based hardening is almost always validated against the very samples (or the very generator) used for retraining. We found no study in this set that measures how much of that apparent robustness survives when the attacker re-trains its generator---the question ARE answers.
+
+\begin{table*}[t]
+\centering
+\caption{Summary of the reviewed literature (2022--2026).}
+\label{tab:lit}
+\scriptsize
+\renewcommand{\arraystretch}{1.08}
+\begin{tabular}{@{}p{0.7cm}p{0.65cm}p{2.3cm}p{6.0cm}p{6.15cm}@{}}
+\toprule
+Ref. & Year & Type & Approach & Relevance to this work \\
+\midrule
+\cite{lin2022idsgan} & 2022 & GAN attack & IDSGAN: WGAN rewrites non-functional features, black-box & Attack re-implemented here \\
+\cite{aldhaheri2023sgan} & 2023 & GAN attack & SGAN-IDS: self-attention GAN against IDS & GAN attack variant \\
+\cite{alshahrani2022plos} & 2022 & GAN attack & GAN traffic for poisoning and evasion of ML IDS & One-shot evaluation \\
+\cite{randhawa2024rlgan} & 2024 & GAN + DRL & RL agent attacks GAN discriminator (botnet) & Joint attack/hardening loop \\
+\cite{sun2025advtg} & 2025 & Generative attack & LLM + RL adversarial payload generation & Payload-level traffic \\
+\cite{noroozi2026redteam} & 2026 & Generative red teaming & Constrained generative adversarial NIDS testing & Red-teaming perspective \\
+\cite{ennaji2026adaptive} & 2026 & Black-box attack & Adaptive black-box attack without system access & Adaptive attacker \\
+\cite{okada2025xai} & 2025 & Black-box attack & XAI-guided feature selection for evasion & Query-based baseline \\
+\cite{zhang2025eta} & 2025 & Transfer attack & Explainable transfer-based black-box examples & Transferability \\
+\cite{apruzzese2022modeling} & 2022 & Threat model & Realistic limited-knowledge adversaries & Threat model \\
+\cite{sheatsley2022adversarial} & 2022 & Constrained attack & Evasion under NIDS domain constraints & Constraints \\
+\cite{debicha2023advbot} & 2023 & Realistic attack & Adv-Bot: feasible black-box botnet evasion & Functionality \\
+\cite{zhao2024gannids} & 2024 & GAN defence & GAN augmentation to improve NIDS & GAN as defence \\
+\cite{arafah2024ietnet} & 2024 & GAN defence & Generative models for imbalanced anomaly IDS & GAN as defence \\
+\cite{shieh2022ddos} & 2022 & GAN defence & Dual-discriminator GAN detects adversarial DDoS & Detection defence \\
+\cite{alahmed2022blackbox} & 2022 & GAN retraining & GAN-based AT vs black-box attacks (RF) & Static validation \\
+\cite{wang2025auxatwgan} & 2025 & GAN retraining & Auxiliary-AT WGAN on mixed adversarial samples & Static validation \\
+\cite{ding2026gtcsat} & 2026 & Robust training & Game-theoretic cost-sensitive AT vs GAN evasion & GAN-specific defence \\
+\cite{awad2025ensemble} & 2025 & Ensemble defence & Training- and inference-time defence ensemble & Defence baseline \\
+\cite{le2026ensemble} & 2026 & Ensemble evaluation & Multi-model ensemble, constrained/adaptive attacks & Notes non-adaptive evaluations \\
+\cite{vitorino2023realism} & 2023 & Realistic AT & Constrained A2PM robustness analysis (IoT) & Realistic retraining \\
+\cite{dunmore2023gansurvey} & 2023 & Survey & GANs in cybersecurity intrusion detection & Background \\
+\cite{alauthman2026gansurvey} & 2026 & Survey & GANs for IDS: applications and challenges & Background \\
+\cite{alajlan2024ganreview} & 2024 & Survey & GAN advances for signature/anomaly IDS & Background \\
+\cite{alotaibi2023survey} & 2023 & Survey & AML attacks against IDS and defences & Background \\
+\cite{ennaji2025challenges} & 2025 & Survey & Adversarial challenges in NIDS & Background \\
+\cite{vitorino2023sok} & 2023 & SoK & Properties of realistic adversarial flows & Realism criteria \\
+\cite{mccarthy2022functionality} & 2022 & Survey & Functionality-preserving AML & Functional features \\
+\cite{sharma2024systematic} & 2024 & Benchmark & White/black-box attacks on nine ML NIDS & Evaluation design \\
+\cite{dyrmishi2023empirical} & 2023 & Empirical & Unrealistic vs realistic adversarial hardening & Evaluation pitfalls \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+%==========================================================================
+\section{Proposed Protocol: Adaptive Robustness Evaluation (ARE)}
+%==========================================================================
+ARE treats robustness against generated traffic as a repeated game. Let $f_0$ be the deployed IDS and $G_0$ the IDSGAN generator trained against it. For rounds $r=1,\dots,R$:
+\begin{enumerate}
+  \item \emph{Harden:} generate adversarial versions of all malicious \emph{training} flows with $G_{r-1}$, add them (label 1) to the cumulative training set, and retrain the IDS from scratch to obtain $f_r$.
+  \item \emph{Static check:} measure $\mathrm{DR}^{\text{static}}_r=\mathrm{DR}(f_r,\tilde{\mathcal{M}}_{r-1})$, the detection of the previous generator's \emph{test} traffic by the hardened IDS---the number normally reported.
+  \item \emph{Adaptive attack:} train a fresh IDSGAN $G_r$ against $f_r$ (black-box, labels only) and measure $\mathrm{DR}^{\text{adaptive}}_r=\mathrm{DR}(f_r,\tilde{\mathcal{M}}_r)$.
+  \item Record the \emph{robustness gap} $\Delta_r=\mathrm{DR}^{\text{static}}_r-\mathrm{DR}^{\text{adaptive}}_r$ and the clean accuracy and FAR of $f_r$.
+\end{enumerate}
+A defence is credited only with the robustness that survives adaptation ($\mathrm{DR}^{\text{adaptive}}$); a large $\Delta_r$ means that static evaluation overstates the defence. The test flows are never used for training the IDS or the generators. ARE costs one generator training and one IDS retraining per round, and it applies to any IDS that exposes only its decisions.
+
+%==========================================================================
+\section{Experimental Setup}
+%==========================================================================
+\textbf{Data.} NSL-KDD~\cite{tavallaee2009nslkdd}: KDDTrain+ (125{,}973 flows) for training IDS models and generators, KDDTest+ (22{,}544 flows) for evaluation. Protocol, service and flag are one-hot encoded; numeric features are $\log(1+x)$-transformed and min--max scaled to $[0,1]$ (122 features). All 12{,}833 malicious test flows are attacked; they are never used to train any IDS or generator.
+
+\textbf{IDS models.} Six classical models---logistic regression (LR), decision tree (DT), random forest (RF, 100 trees), Gaussian naive Bayes (NB), linear SVM and $k$-NN ($k{=}5$; SVM and $k$-NN on a 30{,}000-flow subsample)---and three multilayer perceptrons (122-256-128-2): standard training (MLP), PGD adversarial training~\cite{madry2018pgd} (MLP-PGD) and asymmetric curriculum adversarial training (MLP-ACAT), the latter two taken from our functionality-preserving adversarial-training library.
+
+\textbf{Attacks.} \emph{IDSGAN}: residual generator (122+9 inputs, two hidden layers, tanh output scaled by the feature mask, last layer initialised near zero), MLP critic, WGAN losses with weight clipping at $\pm0.01$, RMSprop with learning rate $5\cdot10^{-4}$, 60 epochs of 4{,}096 malicious training flows, two critic updates per generator update; the IDS is queried for labels only. \emph{Random}: uniform random values in exactly the same mutable features. \emph{FP-PGD transfer}: 20-step PGD with $\varepsilon=0.2$ restricted to the same features, computed on an independently trained surrogate MLP (512-256) and replayed against every IDS.
+
+\textbf{Protocol.} Every experiment is repeated with \nseeds{} seeds (seed controls IDS training, GAN initialisation and sampling); we report mean $\pm$ standard deviation and, because GAN training is stochastic, the worst (largest) EIR over seeds. ARE is run for \arerounds{} rounds on MLP, RF and LR. All runs used a Google Colab CPU runtime.
+
+%==========================================================================
+\section{Results}
+%==========================================================================
+\begin{table*}[t]\centering
+\caption{Detection rate (DR, \%) of the 12{,}833 malicious KDDTest+ flows before and after each attack, IDSGAN evasion increase rate (EIR, \%), mean{\tiny$\pm$std} over 3 seeds, and the largest EIR of any seed. Lower DR / higher EIR = less robust.}
+\label{tab:attacks}\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lccccccc@{}}\toprule
+IDS & Clean acc. & DR original & DR random & DR FP-PGD transfer & DR IDSGAN & EIR IDSGAN & EIR worst seed \\ \midrule
+Logistic Regression & 74.4{\tiny $\pm$0.0} & 60.8{\tiny $\pm$0.0} & 96.6{\tiny $\pm$0.0} & 56.8{\tiny $\pm$0.1} & 41.3{\tiny $\pm$20.9} & 32.2{\tiny $\pm$34.4} & 71.8 \\
+Decision Tree & 79.7{\tiny $\pm$0.7} & 66.9{\tiny $\pm$1.5} & 68.1{\tiny $\pm$2.1} & 63.0{\tiny $\pm$2.4} & 68.0{\tiny $\pm$1.5} & -1.6{\tiny $\pm$0.3} & -1.3 \\
+Random Forest & 77.2{\tiny $\pm$0.5} & 61.9{\tiny $\pm$0.9} & 61.0{\tiny $\pm$1.6} & 56.6{\tiny $\pm$0.8} & 45.4{\tiny $\pm$14.0} & 26.5{\tiny $\pm$22.9} & 51.0 \\
+Naive Bayes & 56.4{\tiny $\pm$0.0} & 23.9{\tiny $\pm$0.0} & 11.5{\tiny $\pm$0.0} & 14.3{\tiny $\pm$0.1} & 12.1{\tiny $\pm$1.7} & 49.5{\tiny $\pm$7.2} & 54.0 \\
+Linear SVM & 74.8{\tiny $\pm$0.3} & 61.5{\tiny $\pm$0.6} & 95.4{\tiny $\pm$0.9} & 52.9{\tiny $\pm$3.6} & 38.1{\tiny $\pm$33.0} & 38.1{\tiny $\pm$53.7} & 99.9 \\
+$k$-NN & 77.6{\tiny $\pm$0.3} & 66.2{\tiny $\pm$0.5} & 69.4{\tiny $\pm$0.3} & 63.7{\tiny $\pm$0.7} & 62.3{\tiny $\pm$0.4} & 5.9{\tiny $\pm$0.1} & 5.9 \\ \midrule
+MLP (standard) & 79.3{\tiny $\pm$0.6} & 69.2{\tiny $\pm$1.2} & 96.0{\tiny $\pm$1.6} & 57.8{\tiny $\pm$0.8} & 48.7{\tiny $\pm$2.3} & 29.6{\tiny $\pm$2.0} & 31.5 \\
+MLP (PGD-AT) & 78.1{\tiny $\pm$0.5} & 66.9{\tiny $\pm$0.9} & 82.5{\tiny $\pm$4.2} & 63.1{\tiny $\pm$0.5} & 43.8{\tiny $\pm$11.8} & 34.5{\tiny $\pm$18.1} & 55.2 \\
+MLP (ACAT) & 80.5{\tiny $\pm$0.5} & 71.6{\tiny $\pm$1.0} & 99.6{\tiny $\pm$0.2} & 69.4{\tiny $\pm$0.9} & 59.5{\tiny $\pm$4.7} & 16.9{\tiny $\pm$5.7} & 23.3 \\
+\bottomrule\end{tabular}\end{table*}
+
+\begin{table}[t]\centering
+\caption{Per-category DR (\%) before $\rightarrow$ after IDSGAN (mean of 3 seeds).}
+\label{tab:cat}\scriptsize\setlength{\tabcolsep}{2.4pt}
+\begin{tabular}{@{}lcccc@{}}\toprule
+IDS & DoS & Probe & R2L & U2R \\ \midrule
+LR & 79$\rightarrow$51 & 75$\rightarrow$62 & 2$\rightarrow$0 & 34$\rightarrow$18 \\
+DT & 83$\rightarrow$81 & 81$\rightarrow$81 & 14$\rightarrow$23 & 30$\rightarrow$35 \\
+RF & 80$\rightarrow$53 & 76$\rightarrow$76 & 4$\rightarrow$0 & 13$\rightarrow$1 \\
+NB & 33$\rightarrow$17 & 25$\rightarrow$12 & 0$\rightarrow$0 & 0$\rightarrow$0 \\
+SVM & 81$\rightarrow$49 & 73$\rightarrow$50 & 1$\rightarrow$0 & 43$\rightarrow$20 \\
+kNN & 86$\rightarrow$80 & 82$\rightarrow$82 & 2$\rightarrow$0 & 21$\rightarrow$16 \\
+MLP & 87$\rightarrow$57 & 83$\rightarrow$83 & 14$\rightarrow$0 & 39$\rightarrow$12 \\
+MLP-PGD & 86$\rightarrow$47 & 89$\rightarrow$89 & 1$\rightarrow$0 & 0$\rightarrow$0 \\
+MLP-ACAT & 87$\rightarrow$69 & 95$\rightarrow$95 & 12$\rightarrow$5 & 43$\rightarrow$44 \\
+\bottomrule\end{tabular}\end{table}
+
+\begin{table*}[t]\centering
+\caption{Transferability: EIR (\%) of IDSGAN traffic generated against the row IDS when replayed against the column IDS (mean of 3 seeds). Diagonal = white-box-free direct attack.}
+\label{tab:transfer}\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lccccccccc@{}}\toprule
+GAN trained on $\downarrow$ / evaluated on $\rightarrow$ & LR & DT & RF & NB & SVM & kNN & MLP & MLP-PGD & MLP-ACAT \\ \midrule
+LR & \textbf{32} & -1 & 26 & 41 & 30 & 7 & 21 & 20 & 8 \\
+DT & 8 & \textbf{-2} & 12 & 35 & 9 & 6 & 13 & 8 & 9 \\
+RF & 1 & -2 & \textbf{26} & 35 & 2 & 2 & 12 & 16 & 2 \\
+NB & -55 & -9 & 6 & \textbf{49} & -49 & 11 & -28 & -31 & -36 \\
+SVM & 30 & -2 & 27 & 41 & \textbf{38} & 7 & 37 & 20 & 11 \\
+kNN & 12 & -1 & 13 & 35 & 14 & \textbf{6} & 14 & 8 & 10 \\
+MLP & 19 & -1 & 28 & 35 & 20 & 11 & \textbf{30} & 24 & 17 \\
+MLP-PGD & 18 & -2 & 21 & 35 & 20 & 10 & 32 & \textbf{34} & 18 \\
+MLP-ACAT & 18 & -1 & 19 & 35 & 19 & 9 & 26 & 22 & \textbf{17} \\
+\bottomrule\end{tabular}\end{table*}
+
+\begin{table*}[t]\centering
+\caption{Adaptive Robustness Evaluation. Round 0 = original IDS vs IDSGAN; round $r\ge1$ = IDS retrained with all previous GAN traffic. Static DR = previous generator\textquotesingle s traffic vs the hardened IDS; adaptive DR = a fresh IDSGAN trained against the hardened IDS; gap = static $-$ adaptive (\%, mean{\tiny$\pm$std}, 3 seeds).}
+\label{tab:are}\footnotesize
+\begin{tabular}{@{}llccccc@{}}\toprule
+IDS & Round & Clean acc. & FAR & DR static & DR adaptive & Gap \\ \midrule
+MLP (standard) & 0 & 79.3{\tiny $\pm$0.6} & 7.4{\tiny $\pm$0.3} & 48.7{\tiny $\pm$2.3} & 48.7{\tiny $\pm$2.3} & 0.0{\tiny $\pm$0.0} \\
+ & 1 & 80.7{\tiny $\pm$0.7} & 7.1{\tiny $\pm$0.2} & 85.4{\tiny $\pm$5.9} & 70.6{\tiny $\pm$3.1} & 14.8{\tiny $\pm$4.0} \\
+ & 2 & 80.9{\tiny $\pm$0.7} & 7.8{\tiny $\pm$0.1} & 91.0{\tiny $\pm$3.7} & 86.5{\tiny $\pm$6.5} & 4.5{\tiny $\pm$10.2} \\
+ & 3 & 80.9{\tiny $\pm$0.8} & 7.7{\tiny $\pm$0.1} & 88.9{\tiny $\pm$2.8} & 86.5{\tiny $\pm$5.9} & 2.4{\tiny $\pm$3.9} \\
+\midrule
+Random Forest & 0 & 77.2{\tiny $\pm$0.5} & 2.6{\tiny $\pm$0.1} & 45.4{\tiny $\pm$14.0} & 45.4{\tiny $\pm$14.0} & 0.0{\tiny $\pm$0.0} \\
+ & 1 & 78.8{\tiny $\pm$0.8} & 2.6{\tiny $\pm$0.0} & 93.8{\tiny $\pm$5.4} & 73.7{\tiny $\pm$10.8} & 20.1{\tiny $\pm$12.6} \\
+ & 2 & 79.2{\tiny $\pm$0.7} & 2.6{\tiny $\pm$0.0} & 90.6{\tiny $\pm$1.4} & 89.0{\tiny $\pm$0.8} & 1.6{\tiny $\pm$0.6} \\
+ & 3 & 79.1{\tiny $\pm$0.3} & 2.6{\tiny $\pm$0.0} & 88.6{\tiny $\pm$0.6} & 88.5{\tiny $\pm$0.5} & 0.1{\tiny $\pm$0.1} \\
+\midrule
+Logistic Regression & 0 & 74.4{\tiny $\pm$0.0} & 7.8{\tiny $\pm$0.0} & 41.3{\tiny $\pm$20.9} & 41.3{\tiny $\pm$20.9} & 0.0{\tiny $\pm$0.0} \\
+ & 1 & 77.0{\tiny $\pm$1.2} & 7.9{\tiny $\pm$0.1} & 80.8{\tiny $\pm$6.9} & 63.6{\tiny $\pm$7.6} & 17.1{\tiny $\pm$11.0} \\
+ & 2 & 78.5{\tiny $\pm$0.8} & 8.2{\tiny $\pm$0.3} & 81.0{\tiny $\pm$9.1} & 74.8{\tiny $\pm$8.8} & 6.2{\tiny $\pm$13.7} \\
+ & 3 & 79.4{\tiny $\pm$1.1} & 8.4{\tiny $\pm$0.2} & 83.5{\tiny $\pm$4.2} & 70.1{\tiny $\pm$2.6} & 13.5{\tiny $\pm$4.1} \\
+
+\bottomrule\end{tabular}\end{table*}
+
+\begin{figure}[t]\centering
+\begin{tikzpicture}
+\begin{axis}[ybar, bar width=4pt, width=\columnwidth, height=5.2cm, ymin=0, ymax=105, ylabel={DR (\%)},
+ symbolic x coords={LR,DT,RF,NB,SVM,kNN,MLP,MLP-PGD,MLP-ACAT}, xtick=data, x tick label style={rotate=35, anchor=east, font=\scriptsize},
+ tick label style={font=\scriptsize}, label style={font=\footnotesize}, ymajorgrids, grid style={gray!25},
+ legend style={font=\tiny, at={(0.5,1.02)}, anchor=south, legend columns=4, draw=none}, enlarge x limits=0.07]
+\addplot[fill=gray!70, draw=none] coordinates {(LR,60.8) (DT,66.9) (RF,61.9) (NB,23.9) (SVM,61.5) (kNN,66.2) (MLP,69.2) (MLP-PGD,66.9) (MLP-ACAT,71.6)};
+\addlegendentry{Original}
+\addplot[fill=gray!25, draw=none] coordinates {(LR,96.6) (DT,68.1) (RF,61.0) (NB,11.5) (SVM,95.4) (kNN,69.4) (MLP,96.0) (MLP-PGD,82.5) (MLP-ACAT,99.6)};
+\addlegendentry{Random}
+\addplot[fill=orange!70, draw=none] coordinates {(LR,56.8) (DT,63.0) (RF,56.6) (NB,14.3) (SVM,52.9) (kNN,63.7) (MLP,57.8) (MLP-PGD,63.1) (MLP-ACAT,69.4)};
+\addlegendentry{FP-PGD transfer}
+\addplot[fill=red!75!black, draw=none] coordinates {(LR,41.3) (DT,68.0) (RF,45.4) (NB,12.1) (SVM,38.1) (kNN,62.3) (MLP,48.7) (MLP-PGD,43.8) (MLP-ACAT,59.5)};
+\addlegendentry{IDSGAN}
+\end{axis}\end{tikzpicture}
+\caption{Detection rate of malicious flows under each attack (mean of 3 seeds).}
+\label{fig:dr}
+\end{figure}
+
+\begin{figure*}[t]\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.33\textwidth, height=4.6cm, title={MLP (standard)}, title style={font=\footnotesize}, xlabel={round}, ylabel={\%}, xtick={0,1,2,3}, ymin=0, ymax=100,
+ tick label style={font=\scriptsize}, label style={font=\scriptsize}, grid=major, grid style={gray!25}, legend style={font=\tiny, at={(0.03,0.03)}, anchor=south west, fill opacity=0.85}]
+\addplot[gray, dashed, mark=o] coordinates {(0,48.7) (1,85.4) (2,91.0) (3,88.9)};
+\addlegendentry{static DR}
+\addplot[red!75!black, very thick, mark=*] coordinates {(0,48.7) (1,70.6) (2,86.5) (3,86.5)};
+\addlegendentry{adaptive DR}
+\addplot[black, dotted, mark=square] coordinates {(0,79.3) (1,80.7) (2,80.9) (3,80.9)};
+\addlegendentry{clean acc.}
+\end{axis}\end{tikzpicture}
+\begin{tikzpicture}
+\begin{axis}[width=0.33\textwidth, height=4.6cm, title={Random Forest}, title style={font=\footnotesize}, xlabel={round}, ylabel={\%}, xtick={0,1,2,3}, ymin=0, ymax=100,
+ tick label style={font=\scriptsize}, label style={font=\scriptsize}, grid=major, grid style={gray!25}, legend style={font=\tiny, at={(0.03,0.03)}, anchor=south west, fill opacity=0.85}]
+\addplot[gray, dashed, mark=o] coordinates {(0,45.4) (1,93.8) (2,90.6) (3,88.6)};
+\addplot[red!75!black, very thick, mark=*] coordinates {(0,45.4) (1,73.7) (2,89.0) (3,88.5)};
+\addplot[black, dotted, mark=square] coordinates {(0,77.2) (1,78.8) (2,79.2) (3,79.1)};
+\end{axis}\end{tikzpicture}
+\begin{tikzpicture}
+\begin{axis}[width=0.33\textwidth, height=4.6cm, title={Logistic Regression}, title style={font=\footnotesize}, xlabel={round}, ylabel={\%}, xtick={0,1,2,3}, ymin=0, ymax=100,
+ tick label style={font=\scriptsize}, label style={font=\scriptsize}, grid=major, grid style={gray!25}, legend style={font=\tiny, at={(0.03,0.03)}, anchor=south west, fill opacity=0.85}]
+\addplot[gray, dashed, mark=o] coordinates {(0,41.3) (1,80.8) (2,81.0) (3,83.5)};
+\addplot[red!75!black, very thick, mark=*] coordinates {(0,41.3) (1,63.6) (2,74.8) (3,70.1)};
+\addplot[black, dotted, mark=square] coordinates {(0,74.4) (1,77.0) (2,78.5) (3,79.4)};
+\end{axis}\end{tikzpicture}
+\caption{Adaptive Robustness Evaluation: detection of generated traffic by the hardened IDS when the attacker does not adapt (static) versus when it retrains its GAN (adaptive), and clean accuracy, over retraining rounds (mean of 3 seeds).}
+\label{fig:are}
+\end{figure*}
+
+\subsection{How robust are the nine IDS models?}
+Table~\ref{tab:attacks} and Fig.~\ref{fig:dr} summarise the attacks. Averaged over all models, IDSGAN raises the evasion of originally detected attacks by \eirganmean\% (worst seed: \eirganmaxmean\%), against \eirrndmean\% for random values in the same features and \eirpgdmean\% for the transferred FP-PGD attack. The GAN thus learns a direction that the IDS does not recognise rather than merely adding noise: random changes of the same features mostly make flows \emph{more} anomalous and are detected more often (negative EIR for several models).
+
+Robustness differs strongly between model families. Linear models are highly exposed: the linear SVM loses \eirSVM\% of its detections on average and up to \eirmaxSVM\% in the worst seed, logistic regression \eirLR\% (worst \eirmaxLR\%), and the random forest \eirRF\% (worst \eirmaxRF\%). Naive Bayes has the highest mean EIR (\eirNB\%), but it detects only \droNB\% of the attacks to begin with and is evaded almost as much by random values (EIR \eirrndNB\%), so its weakness is general fragility rather than a learned attack. The decision tree (\eirDT\%) and $k$-NN (\eirKNN\%) are hardly affected; a likely reason is that both rely on sharp, local decisions in features the generator may not change, so the black-box critic receives too few ``benign'' labels to guide the generator. Among the neural detectors, the standard MLP loses \eirMLP\% of its detections and symmetric PGD adversarial training does not help (\eirMLPPGD\%, worst \eirmaxMLPPGD\%), whereas MLP-ACAT, trained on perturbed malicious flows only, is the most robust neural model (\eirMLPACAT\%) and also has the highest clean accuracy of the three (\accMLPACAT\% vs \accMLP\% and \accMLPPGD\%).
+
+\textbf{GAN attacks are unstable---evaluate the worst case.} The standard deviations in Table~\ref{tab:attacks} are large. For the same linear SVM, one seed reduced detection to almost zero while another barely changed it (EIR between \eirminSVM\% and \eirmaxSVM\%). A single GAN run, as reported in most studies, can therefore under-state the threat considerably; robustness claims should use several generator restarts and report the worst case.
+
+\textbf{Per-category behaviour.} Table~\ref{tab:cat} shows the drop in detection per attack class. Averaged over all models, DR falls by \catdropDoS{} percentage points for DoS, \catdropProbe{} for Probe, \catdropRtwoL{} for R2L and \catdropUtwoR{} for U2R. DoS flows, which keep 18 mutable features, lose the most detection; Probe flows, with only 8 mutable features, are barely affected; and R2L attacks are detected so rarely to begin with that little remains to evade. The room the generator has to manoeuvre is therefore set by each class's functional features, and robustness should be reported per class.
+
+\subsection{Transferability}
+Table~\ref{tab:transfer} replays the traffic generated against each IDS against every other IDS. The mean EIR on the diagonal---a generator used against the model it was trained on---is \transdiag\%, more than twice the mean off the diagonal (\transoff\%). Transfer is strongest within model families: traffic generated against the linear SVM or logistic regression evades the other linear model and the MLPs, and traffic generated against one MLP evades the other MLPs, while none of the generators evades the decision tree. The naive Bayes column is high for every generator, consistent with its fragility to any change. A black-box attacker therefore gains most by training the generator against the deployed model itself; conversely, robustness evaluated with a generator trained against a different (surrogate) model can understate the risk by half.
+
+\subsection{Adaptive Robustness Evaluation}
+Table~\ref{tab:are} and Fig.~\ref{fig:are} report ARE. After one round of GAN-based retraining, the hardened IDS detects the old generated traffic very well---static DR \areMLPstB\% for the MLP, \areRFstB\% for RF and \areLRstB\% for LR---which is what a static evaluation would publish. A fresh IDSGAN trained against the same hardened model, however, reduces detection to \areMLPadB\%, \areRFadB\% and \areLRadB\% respectively. The robustness gap after the first round is \areMLPgapB, \areRFgapB{} and \areLRgapB{} percentage points (largest single-seed gap: \areMLPgapmaxB, \areRFgapmaxB{} and \areLRgapmaxB). Static evaluation thus overstates the benefit of GAN-based hardening by \aregapmeanB{} points on average.
+
+Hardening is nevertheless not useless. Adaptive DR after round 1 is well above the DR under attack in round 0 (MLP: \areMLPadA\% $\rightarrow$ \areMLPadB\%; RF: \areRFadA\% $\rightarrow$ \areRFadB\%; LR: \areLRadA\% $\rightarrow$ \areLRadB\%), clean accuracy does not degrade (MLP: \areMLPaccA\% $\rightarrow$ \areMLPaccD\%; RF: \areRFaccA\% $\rightarrow$ \areRFaccD\%; LR: \areLRaccA\% $\rightarrow$ \areLRaccD\%) and false-alarm rates stay essentially unchanged. With further rounds, as the retraining set accumulates traffic from several generators, the gap closes for the MLP (\areMLPgapD{} points in round \arerounds) and the random forest (\areRFgapD), but not for logistic regression (\areLRgapD), whose linear boundary cannot absorb all generated variants. ARE makes both effects visible: the robustness a defence really buys against an adaptive attacker, and how many rounds---if any---it takes to get there.
+
+%==========================================================================
+\section{Discussion and Limitations}
+%==========================================================================
+Three practical lessons follow. (i) Robustness against GAN-generated traffic is a property of the model family as much as of the training procedure: in our setting, tree and nearest-neighbour models were much harder to evade than linear models, and asymmetric adversarial training made an MLP markedly more robust where symmetric PGD training did not. (ii) GAN attacks are noisy; worst-case results over several restarts are more informative than a single run. (iii) Hardening must be evaluated adaptively: the first round of GAN-based retraining looked considerably stronger under the usual static test than against an attacker who simply retrains.
+
+\textbf{Limitations.} The study uses NSL-KDD and feature-level perturbations; packet-level realisability and inter-feature dependencies beyond the functional-feature groups are not enforced~\cite{vitorino2023sok,apruzzese2022modeling}. Generator training was limited to 60 epochs on CPU, ARE was run on three models for \arerounds{} rounds, and results come from \nseeds{} seeds. Stronger adaptive attackers (e.g.\ reinforcement-learning-guided generators~\cite{randhawa2024rlgan}) would only widen the robustness gap.
+
+%==========================================================================
+\section{Conclusion}
+%==========================================================================
+We evaluated nine IDS models against black-box, functionality-preserving GAN-generated attacks on NSL-KDD. IDSGAN evaded \eirganmean\% of the originally detected attacks on average, up to \eirmaxSVM\% of a linear SVM's detections in the worst run and \eirMLP\% of a standard MLP's on average, while decision tree and $k$-NN detectors were barely affected and asymmetric adversarial training gave the most robust neural detector. Generated traffic is largely model-specific (mean EIR \transdiag\% against the target model vs \transoff\% against others), and GAN attack strength varies strongly between runs. The proposed Adaptive Robustness Evaluation shows that the usual static test of GAN-based hardening overstates robustness by \aregapmeanB{} percentage points on average after the first round. We recommend reporting adaptive DR, worst-case results over generator restarts and the full transferability matrix whenever an IDS is claimed to be robust against GAN-generated attacks. Future work will extend ARE to flow datasets such as CIC-IDS2017, packet-level generators~\cite{sun2025advtg} and stronger adaptive attackers.
+
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}

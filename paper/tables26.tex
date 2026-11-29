@@ -1,0 +1,69 @@
+\begin{table*}[t]\centering
+\caption{Detection rate (DR, \%) of the 12{,}833 malicious KDDTest+ flows before and after each attack, IDSGAN evasion increase rate (EIR, \%), mean{\tiny$\pm$std} over 3 seeds, and the largest EIR of any seed. Lower DR / higher EIR = less robust.}
+\label{tab:attacks}\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lccccccc@{}}\toprule
+IDS & Clean acc. & DR original & DR random & DR FP-PGD transfer & DR IDSGAN & EIR IDSGAN & EIR worst seed \\ \midrule
+Logistic Regression & 74.4{\tiny $\pm$0.0} & 60.8{\tiny $\pm$0.0} & 96.6{\tiny $\pm$0.0} & 56.8{\tiny $\pm$0.1} & 41.3{\tiny $\pm$20.9} & 32.2{\tiny $\pm$34.4} & 71.8 \\
+Decision Tree & 79.7{\tiny $\pm$0.7} & 66.9{\tiny $\pm$1.5} & 68.1{\tiny $\pm$2.1} & 63.0{\tiny $\pm$2.4} & 68.0{\tiny $\pm$1.5} & -1.6{\tiny $\pm$0.3} & -1.3 \\
+Random Forest & 77.2{\tiny $\pm$0.5} & 61.9{\tiny $\pm$0.9} & 61.0{\tiny $\pm$1.6} & 56.6{\tiny $\pm$0.8} & 45.4{\tiny $\pm$14.0} & 26.5{\tiny $\pm$22.9} & 51.0 \\
+Naive Bayes & 56.4{\tiny $\pm$0.0} & 23.9{\tiny $\pm$0.0} & 11.5{\tiny $\pm$0.0} & 14.3{\tiny $\pm$0.1} & 12.1{\tiny $\pm$1.7} & 49.5{\tiny $\pm$7.2} & 54.0 \\
+Linear SVM & 74.8{\tiny $\pm$0.3} & 61.5{\tiny $\pm$0.6} & 95.4{\tiny $\pm$0.9} & 52.9{\tiny $\pm$3.6} & 38.1{\tiny $\pm$33.0} & 38.1{\tiny $\pm$53.7} & 99.9 \\
+$k$-NN & 77.6{\tiny $\pm$0.3} & 66.2{\tiny $\pm$0.5} & 69.4{\tiny $\pm$0.3} & 63.7{\tiny $\pm$0.7} & 62.3{\tiny $\pm$0.4} & 5.9{\tiny $\pm$0.1} & 5.9 \\ \midrule
+MLP (standard) & 79.3{\tiny $\pm$0.6} & 69.2{\tiny $\pm$1.2} & 96.0{\tiny $\pm$1.6} & 57.8{\tiny $\pm$0.8} & 48.7{\tiny $\pm$2.3} & 29.6{\tiny $\pm$2.0} & 31.5 \\
+MLP (PGD-AT) & 78.1{\tiny $\pm$0.5} & 66.9{\tiny $\pm$0.9} & 82.5{\tiny $\pm$4.2} & 63.1{\tiny $\pm$0.5} & 43.8{\tiny $\pm$11.8} & 34.5{\tiny $\pm$18.1} & 55.2 \\
+MLP (ACAT) & 80.5{\tiny $\pm$0.5} & 71.6{\tiny $\pm$1.0} & 99.6{\tiny $\pm$0.2} & 69.4{\tiny $\pm$0.9} & 59.5{\tiny $\pm$4.7} & 16.9{\tiny $\pm$5.7} & 23.3 \\
+\bottomrule\end{tabular}\end{table*}
+
+\begin{table}[t]\centering
+\caption{Per-category DR (\%) before $\rightarrow$ after IDSGAN (mean of 3 seeds).}
+\label{tab:cat}\scriptsize\setlength{\tabcolsep}{2.4pt}
+\begin{tabular}{@{}lcccc@{}}\toprule
+IDS & DoS & Probe & R2L & U2R \\ \midrule
+LR & 79$\rightarrow$51 & 75$\rightarrow$62 & 2$\rightarrow$0 & 34$\rightarrow$18 \\
+DT & 83$\rightarrow$81 & 81$\rightarrow$81 & 14$\rightarrow$23 & 30$\rightarrow$35 \\
+RF & 80$\rightarrow$53 & 76$\rightarrow$76 & 4$\rightarrow$0 & 13$\rightarrow$1 \\
+NB & 33$\rightarrow$17 & 25$\rightarrow$12 & 0$\rightarrow$0 & 0$\rightarrow$0 \\
+SVM & 81$\rightarrow$49 & 73$\rightarrow$50 & 1$\rightarrow$0 & 43$\rightarrow$20 \\
+kNN & 86$\rightarrow$80 & 82$\rightarrow$82 & 2$\rightarrow$0 & 21$\rightarrow$16 \\
+MLP & 87$\rightarrow$57 & 83$\rightarrow$83 & 14$\rightarrow$0 & 39$\rightarrow$12 \\
+MLP-PGD & 86$\rightarrow$47 & 89$\rightarrow$89 & 1$\rightarrow$0 & 0$\rightarrow$0 \\
+MLP-ACAT & 87$\rightarrow$69 & 95$\rightarrow$95 & 12$\rightarrow$5 & 43$\rightarrow$44 \\
+\bottomrule\end{tabular}\end{table}
+
+\begin{table*}[t]\centering
+\caption{Transferability: EIR (\%) of IDSGAN traffic generated against the row IDS when replayed against the column IDS (mean of 3 seeds). Diagonal = white-box-free direct attack.}
+\label{tab:transfer}\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lccccccccc@{}}\toprule
+GAN trained on $\downarrow$ / evaluated on $\rightarrow$ & LR & DT & RF & NB & SVM & kNN & MLP & MLP-PGD & MLP-ACAT \\ \midrule
+LR & \textbf{32} & -1 & 26 & 41 & 30 & 7 & 21 & 20 & 8 \\
+DT & 8 & \textbf{-2} & 12 & 35 & 9 & 6 & 13 & 8 & 9 \\
+RF & 1 & -2 & \textbf{26} & 35 & 2 & 2 & 12 & 16 & 2 \\
+NB & -55 & -9 & 6 & \textbf{49} & -49 & 11 & -28 & -31 & -36 \\
+SVM & 30 & -2 & 27 & 41 & \textbf{38} & 7 & 37 & 20 & 11 \\
+kNN & 12 & -1 & 13 & 35 & 14 & \textbf{6} & 14 & 8 & 10 \\
+MLP & 19 & -1 & 28 & 35 & 20 & 11 & \textbf{30} & 24 & 17 \\
+MLP-PGD & 18 & -2 & 21 & 35 & 20 & 10 & 32 & \textbf{34} & 18 \\
+MLP-ACAT & 18 & -1 & 19 & 35 & 19 & 9 & 26 & 22 & \textbf{17} \\
+\bottomrule\end{tabular}\end{table*}
+
+\begin{table*}[t]\centering
+\caption{Adaptive Robustness Evaluation. Round 0 = original IDS vs IDSGAN; round $r\ge1$ = IDS retrained with all previous GAN traffic. Static DR = previous generator\textquotesingle s traffic vs the hardened IDS; adaptive DR = a fresh IDSGAN trained against the hardened IDS; gap = static $-$ adaptive (\%, mean{\tiny$\pm$std}, 3 seeds).}
+\label{tab:are}\footnotesize
+\begin{tabular}{@{}llccccc@{}}\toprule
+IDS & Round & Clean acc. & FAR & DR static & DR adaptive & Gap \\ \midrule
+MLP (standard) & 0 & 79.3{\tiny $\pm$0.6} & 7.4{\tiny $\pm$0.3} & 48.7{\tiny $\pm$2.3} & 48.7{\tiny $\pm$2.3} & 0.0{\tiny $\pm$0.0} \\
+ & 1 & 80.7{\tiny $\pm$0.7} & 7.1{\tiny $\pm$0.2} & 85.4{\tiny $\pm$5.9} & 70.6{\tiny $\pm$3.1} & 14.8{\tiny $\pm$4.0} \\
+ & 2 & 80.9{\tiny $\pm$0.7} & 7.8{\tiny $\pm$0.1} & 91.0{\tiny $\pm$3.7} & 86.5{\tiny $\pm$6.5} & 4.5{\tiny $\pm$10.2} \\
+ & 3 & 80.9{\tiny $\pm$0.8} & 7.7{\tiny $\pm$0.1} & 88.9{\tiny $\pm$2.8} & 86.5{\tiny $\pm$5.9} & 2.4{\tiny $\pm$3.9} \\
+\midrule
+Random Forest & 0 & 77.2{\tiny $\pm$0.5} & 2.6{\tiny $\pm$0.1} & 45.4{\tiny $\pm$14.0} & 45.4{\tiny $\pm$14.0} & 0.0{\tiny $\pm$0.0} \\
+ & 1 & 78.8{\tiny $\pm$0.8} & 2.6{\tiny $\pm$0.0} & 93.8{\tiny $\pm$5.4} & 73.7{\tiny $\pm$10.8} & 20.1{\tiny $\pm$12.6} \\
+ & 2 & 79.2{\tiny $\pm$0.7} & 2.6{\tiny $\pm$0.0} & 90.6{\tiny $\pm$1.4} & 89.0{\tiny $\pm$0.8} & 1.6{\tiny $\pm$0.6} \\
+ & 3 & 79.1{\tiny $\pm$0.3} & 2.6{\tiny $\pm$0.0} & 88.6{\tiny $\pm$0.6} & 88.5{\tiny $\pm$0.5} & 0.1{\tiny $\pm$0.1} \\
+\midrule
+Logistic Regression & 0 & 74.4{\tiny $\pm$0.0} & 7.8{\tiny $\pm$0.0} & 41.3{\tiny $\pm$20.9} & 41.3{\tiny $\pm$20.9} & 0.0{\tiny $\pm$0.0} \\
+ & 1 & 77.0{\tiny $\pm$1.2} & 7.9{\tiny $\pm$0.1} & 80.8{\tiny $\pm$6.9} & 63.6{\tiny $\pm$7.6} & 17.1{\tiny $\pm$11.0} \\
+ & 2 & 78.5{\tiny $\pm$0.8} & 8.2{\tiny $\pm$0.3} & 81.0{\tiny $\pm$9.1} & 74.8{\tiny $\pm$8.8} & 6.2{\tiny $\pm$13.7} \\
+ & 3 & 79.4{\tiny $\pm$1.1} & 8.4{\tiny $\pm$0.2} & 83.5{\tiny $\pm$4.2} & 70.1{\tiny $\pm$2.6} & 13.5{\tiny $\pm$4.1} \\
+
+\bottomrule\end{tabular}\end{table*}
